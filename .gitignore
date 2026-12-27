@@ -1,0 +1,13 @@
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Packages, build output and local files
+node_modules/
+.netlify/
+*.zip
+
+# Backups exported from the app hold patient data
+rounds-backup-*.json

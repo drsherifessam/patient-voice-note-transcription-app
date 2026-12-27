@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rounds</title>
+<meta name="description" content="Voice notes for your patients, transcribed on your phone and filed by hospital.">
+<meta name="theme-color" content="#0b1b33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rounds">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header id="bar">
+  <button id="back" class="icon" aria-label="Back" hidden>
+    <svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <h1 id="title">Rounds</h1>
+  <div id="barRight"></div>
+</header>
+<div id="status" hidden></div>
+<main id="view" tabindex="-1"><p class="loading">Opening Rounds…</p></main>
+<script>
+// If the app cannot start (old browser, missing files), say why instead of hanging on "Opening Rounds…".
+window.__roundsErrors = [];
+window.addEventListener('error', function (e) { window.__roundsErrors.push((e.message || 'Error') + (e.filename ? ' (' + e.filename.split('/').slice(-2).join('/') + ')' : '')); }, true);
+setTimeout(function () {
+  var v = document.getElementById('view');
+  if (!v || !v.querySelector('.loading')) return;
+  var why = window.__roundsErrors.length ? window.__roundsErrors.join('; ') : 'The app files did not load.';
+  v.innerHTML = '<div style="padding:24px 4px"><h2>Rounds could not start</h2><p>' + why.replace(/[<>&]/g, '') +
+    '</p><p>Check that the site was uploaded from the folder that directly contains <b>index.html</b>, then reload. ' +
+    'On iPhone, update iOS; on Android, use Chrome.</p></div>';
+}, 10000);
+</script>
+<div id="sheet" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printArea"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
+
